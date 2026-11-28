@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servicios y precios · TributaSmart.ec</title>
+  <meta name="description" content="Declaración de IVA desde $9,99, Renta $25, RUC $5 y planes mensuales desde $9,99. Precios claros, 100% online en Ecuador.">
+
+  <!-- Open Graph: vista previa al compartir el enlace en redes y WhatsApp -->
+  <meta property="og:site_name" content="TributaSmart.ec">
+  <meta property="og:title" content="Servicios y precios · TributaSmart.ec">
+  <meta property="og:description" content="Declaración de IVA desde $9,99, Renta $25, RUC $5 y planes mensuales desde $9,99. Precios claros, 100% online en Ecuador.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tributasmart-ec.netlify.app/servicios.html">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:image" content="https://tributasmart-ec.netlify.app/images/og-tributasmart.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TributaSmart.ec: Impuestos con Estrategia. Oficina Tributaria Virtual, 100% online en Ecuador.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Tema guardado: se aplica antes de pintar la página para que el tema oscuro no parpadee en claro -->
+  <script src="js/tema.js"></script>
+
+  <!-- Estilos de la página -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Google Fonts (único recurso externo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body id="arriba">
+
+  <!-- Enlace para saltar directo al contenido (teclado y lectores de pantalla) -->
+  <a class="enlace-saltar" href="#contenido-principal">Saltar al contenido</a>
+
+  <!-- Encabezado: logo y menú de navegación -->
+  <header class="encabezado">
+    <div class="contenedor encabezado-contenido">
+
+      <!-- Logo (el CSS muestra la versión clara u oscura según el tema) -->
+      <a class="logo-enlace" href="index.html" aria-label="TributaSmart.ec, ir al inicio">
+        <img class="logo-claro" src="images/logo-tributasmart.svg" alt="" width="220" height="48">
+        <img class="logo-oscuro" src="images/logo-tributasmart-negativo.svg" alt="" width="220" height="48">
+      </a>
+
+      <!-- Botón hamburguesa (solo se ve en móvil) -->
+      <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Menú">
+        <span class="boton-menu-linea"></span>
+        <span class="boton-menu-linea"></span>
+        <span class="boton-menu-linea"></span>
+      </button>
+
+      <!-- Menú principal -->
+      <nav class="menu" id="menu-principal" aria-label="Menú principal">
+        <ul class="menu-lista">
+          <li><a class="menu-enlace" href="index.html">Inicio</a></li>
+          <li><a class="menu-enlace" href="servicios.html" aria-current="page">Servicios</a></li>
+          <li><a class="menu-enlace" href="galeria.html">Galería</a></li>
+          <li><a class="menu-enlace" href="contacto.html">Contacto</a></li>
+        </ul>
+        <div class="menu-acciones">
+          <!-- Botón de tema claro / oscuro -->
+          <button class="boton-tema" type="button" aria-pressed="false" aria-label="Activar tema oscuro">
+            <svg class="icono-luna" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+            </svg>
+            <svg class="icono-sol" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+            </svg>
+          </button>
+          <a class="boton-principal" href="contacto.html">Smart Check gratis</a>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main id="contenido-principal">
+    <!-- Cabecera de la página -->
+    <section class="cabecera-pagina">
+      <div class="contenedor">
+        <p class="etiqueta">Servicios y precios</p>
+        <h1 class="cabecera-titulo">Tu SRI Online, desde tu celular</h1>
+        <p class="cabecera-texto">Elige un trámite puntual o un plan mensual para olvidarte de los vencimientos.</p>
+      </div>
+    </section>
+
+    <!-- Servicios puntuales con filtro por categoría -->
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Servicios puntuales</h2>
+
+        <!-- Botones del filtro (los activa js/servicios.js) -->
+        <div class="filtro-servicios" role="group" aria-label="Filtrar servicios por categoría">
+          <button class="boton-filtro boton-filtro-activo" type="button" data-categoria="todos" aria-pressed="true">Todos</button>
+          <button class="boton-filtro" type="button" data-categoria="iva" aria-pressed="false">IVA</button>
+          <button class="boton-filtro" type="button" data-categoria="renta" aria-pressed="false">Renta</button>
+          <button class="boton-filtro" type="button" data-categoria="ruc" aria-pressed="false">RUC</button>
+          <button class="boton-filtro" type="button" data-categoria="devoluciones" aria-pressed="false">Devoluciones</button>
+          <button class="boton-filtro" type="button" data-categoria="otros" aria-pressed="false">Otros</button>
+        </div>
+        <!-- Aviso del filtro: js/servicios.js lo actualiza y los lectores de pantalla lo anuncian -->
+        <p class="filtro-resumen" role="status">Mostrando los 14 servicios.</p>
+
+        <!-- Tarjetas de servicios (precios del Plan Estratégico V2.0) -->
+        <div class="cuadricula cuadricula-servicios">
+          <article class="tarjeta-servicio" data-categoria="otros">
+            <p class="servicio-categoria">Otros</p>
+            <h3 class="tarjeta-titulo">Diagnóstico tributario “Smart Check”</h3>
+            <p class="servicio-precio"><span class="precio-valor">Primero gratis</span></p>
+            <p class="servicio-detalle">Diagnóstico profundo desde $9,99.</p>
+          </article>
+          <article class="tarjeta-servicio" data-categoria="iva">
+            <p class="servicio-categoria">IVA</p>
+            <h3 class="tarjeta-titulo">Declaración mensual de IVA</h3>
+            <p class="servicio-precio"><span class="precio-valor">$9,99</span></p>
+          </article>
+          <article class="tarjeta-servicio" data-categoria="iva">
+            <p class="servicio-categoria">IVA</p>
+            <h3 class="tarjeta-titulo">Declaración semestral de IVA</h3>
+            <p class="servicio-precio"><span class="precio-valor">$13,99</span></p>
+          </article>
+          <article class="tarjeta-servicio" data-categoria="renta">
+            <p class="servicio-categoria">Renta</p>
+            <h3 class="tarjeta-titulo">Retención en la fuente (formulario 103)</h3>
+            <p class="servicio-precio"><span class="precio-valor">$9,99</span></p>
+          </article>
+          <article class="tarjeta-servicio" data-categoria="renta">
+            <p class="servicio-categoria">Renta</p>
+            <h3 class="tarjeta-titulo">Anexo de Gastos Personales</h3>
+            <p class="servicio-precio"><span class="precio-valor">$14,99</span></p>
+          </article>
+          <article class="tarjeta-servicio" data-categoria="renta">
+            <p class="servicio-categoria">Renta</p>
+            <h3 class="tarjeta-titulo">Declaración de Impuesto a la Renta (persona natural)</h3>
+            <p class="servicio-precio"><span class="precio-valor">$25</span></p>
+          </article>
+          <article class="tarjeta-servicio" data-categoria="ruc">
+            <p class="servicio-categoria">RUC</p>
+            <h3 class="tarjeta-titulo">Creación o suspensión de RUC (gestión)</h3>
+            <p class="servicio-precio"><span class="precio-valor">$5</span> <span class="precio-nota">c/u</span></p>
+          </article>
+          <article class="tarjeta-servicio" data-categoria="ruc">
+            <p class="servicio-categoria">RUC</p>
+            <h3 class="tarjeta-titulo">Configuración de facturación electrónica</h3>
+            <p class="servicio-precio"><span class="precio-valor">$29,99</span></p>
+            <p class="servicio-detalle">Incluye firma por 1 año, ambiente y capacitación.</p>
+          </article>
+          <article class="tarjeta-servicio" data-categoria="devoluciones">
+            <p class="servicio-categoria">Devoluciones</p>
+            <h3 class="tarjeta-titulo">Devolución de impuestos “Alivio Fiscal”</h3>
+            <p class="servicio-precio"><span class="precio-prefijo">desde</span> <span class="precio-valor">$60</span> <span class="precio-nota">o 10% de lo recuperado</span></p>
+            <p class="servicio-detalle">Tercera edad, IVA y otros. No prometemos montos: revisamos si te corresponde y gestionamos el trámite con rigor.</p>
+          </article>
+          <article class="tarjeta-servicio" data-categoria="otros">
+            <p class="servicio-categoria">Otros</p>
+            <h3 class="tarjeta-titulo">Trámite de herencias</h3>
+            <p class="servicio-consulta"><a href="https://wa.me/593958638472?text=Hola%20Rosa%2C%20quiero%20agendar%20mi%20Smart%20Check" target="_blank" rel="noopener">Consulta el precio por WhatsApp</a></p>
+          </article>
+          <article class="tarjeta-servicio" data-categoria="otros">
+            <p class="servicio-categoria">Otros</p>
+            <h3 class="tarjeta-titulo">Firma electrónica</h3>
+            <p class="servicio-consulta"><a href="https://wa.me/593958638472?text=Hola%20Rosa%2C%20quiero%20agendar%20mi%20Smart%20Check" target="_blank" rel="noopener">Consulta el precio por WhatsApp</a></p>
+          </article>
+          <article class="tarjeta-servicio" data-categoria="otros">
+            <p class="servicio-categoria">Otros</p>
+            <h3 class="tarjeta-titulo">Consulta de estado tributario y pendientes con el SRI</h3>
+            <p class="servicio-consulta"><a href="https://wa.me/593958638472?text=Hola%20Rosa%2C%20quiero%20agendar%20mi%20Smart%20Check" target="_blank" rel="noopener">Consulta el precio por WhatsApp</a></p>
+          </article>
+          <article class="tarjeta-servicio" data-categoria="otros">
+            <p class="servicio-categoria">Otros</p>
+            <h3 class="tarjeta-titulo">Certificado de cumplimiento tributario</h3>
+            <p class="servicio-consulta"><a href="https://wa.me/593958638472?text=Hola%20Rosa%2C%20quiero%20agendar%20mi%20Smart%20Check" target="_blank" rel="noopener">Consulta el precio por WhatsApp</a></p>
+          </article>
+          <article class="tarjeta-servicio" data-categoria="otros">
+            <p class="servicio-categoria">Otros</p>
+            <h3 class="tarjeta-titulo">Exoneraciones vehiculares</h3>
+            <p class="servicio-detalle">Vehículo eléctrico, adultos mayores y uso comercial.</p>
+            <p class="servicio-consulta"><a href="https://wa.me/593958638472?text=Hola%20Rosa%2C%20quiero%20agendar%20mi%20Smart%20Check" target="_blank" rel="noopener">Consulta el precio por WhatsApp</a></p>
+          </article>
+        </div>
+
+        <p class="nota-precios">Precios referenciales en USD. Pueden variar según el volumen de transacciones y la complejidad de cada caso.</p>
+      </div>
+    </section>
+
+    <!-- Planes mensuales -->
+    <section class="seccion seccion-suave">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Orden Tributario todo el año</h2>
+        <p class="seccion-intro">Un pago mensual, cero sustos: te avisamos, declaramos y te asesoramos.</p>
+
+        <div class="cuadricula cuadricula-tres">
+          <article class="tarjeta-plan">
+            <h3 class="tarjeta-titulo">Declara Fácil</h3>
+            <p class="plan-para">Negocio popular o freelancer que inicia</p>
+            <p class="plan-precio"><span class="precio-valor">$9,99</span> <span class="precio-nota">/mes</span></p>
+            <ul class="plan-lista">
+              <li>IVA semestral</li>
+              <li>Recordatorios</li>
+              <li>Soporte por WhatsApp</li>
+            </ul>
+            <a class="boton-secundario" href="https://wa.me/593958638472?text=Hola%20Rosa%2C%20quiero%20agendar%20mi%20Smart%20Check" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+          </article>
+
+          <article class="tarjeta-plan tarjeta-plan-destacada">
+            <p class="plan-etiqueta">Plan destacado</p>
+            <h3 class="tarjeta-titulo">Orden Tributario</h3>
+            <p class="plan-para">Emprendedor RIMPE o persona natural con IVA mensual</p>
+            <p class="plan-precio"><span class="precio-valor">$19,99</span> <span class="precio-nota">/mes</span></p>
+            <ul class="plan-lista">
+              <li>IVA mensual</li>
+              <li>Retenciones</li>
+              <li>1 anexo al año</li>
+              <li>Mini-asesoría</li>
+            </ul>
+            <a class="boton-principal" href="https://wa.me/593958638472?text=Hola%20Rosa%2C%20quiero%20agendar%20mi%20Smart%20Check" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+          </article>
+
+          <article class="tarjeta-plan">
+            <h3 class="tarjeta-titulo">Smart Premium</h3>
+            <p class="plan-para">Profesional o negocio en crecimiento</p>
+            <p class="plan-precio"><span class="precio-valor">$29,99</span> <span class="precio-nota">/mes</span></p>
+            <ul class="plan-lista">
+              <li>Todo lo anterior</li>
+              <li>Renta anual</li>
+              <li>Planificación</li>
+              <li>Reportes</li>
+            </ul>
+            <a class="boton-secundario" href="https://wa.me/593958638472?text=Hola%20Rosa%2C%20quiero%20agendar%20mi%20Smart%20Check" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+          </article>
+        </div>
+
+        <p class="nota-precios">Precios referenciales en USD. Pueden variar según el volumen de transacciones y la complejidad de cada caso.</p>
+      </div>
+    </section>
+
+    <!-- Simulador: ¿Qué plan me conviene? (demostración en JavaScript) -->
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">¿Qué plan me conviene?</h2>
+        <p class="seccion-intro">Responde 3 preguntas y te mostramos un plan para empezar.</p>
+
+        <article class="tarjeta-simulador">
+          <form class="simulador" novalidate>
+            <fieldset class="simulador-pregunta">
+              <legend>1. ¿Cada cuánto declaras el IVA?</legend>
+              <div class="simulador-opcion">
+                <input type="radio" id="iva-semestral" name="frecuencia-iva" value="1">
+                <label for="iva-semestral">Cada semestre</label>
+              </div>
+              <div class="simulador-opcion">
+                <input type="radio" id="iva-mensual" name="frecuencia-iva" value="2">
+                <label for="iva-mensual">Cada mes</label>
+              </div>
+              <div class="simulador-opcion">
+                <input type="radio" id="iva-no-se" name="frecuencia-iva" value="1">
+                <label for="iva-no-se">Todavía no lo sé</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="simulador-pregunta">
+              <legend>2. ¿Cuál describe mejor tu situación?</legend>
+              <div class="simulador-opcion">
+                <input type="radio" id="situacion-inicio" name="situacion" value="1">
+                <label for="situacion-inicio">Tengo un negocio popular o soy freelancer y estoy empezando</label>
+              </div>
+              <div class="simulador-opcion">
+                <input type="radio" id="situacion-rimpe" name="situacion" value="2">
+                <label for="situacion-rimpe">Soy emprendedor RIMPE o persona natural con IVA mensual</label>
+              </div>
+              <div class="simulador-opcion">
+                <input type="radio" id="situacion-profesional" name="situacion" value="3">
+                <label for="situacion-profesional">Soy profesional independiente o mi negocio está creciendo</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="simulador-pregunta">
+              <legend>3. ¿Qué necesitas además de tus declaraciones?</legend>
+              <div class="simulador-opcion">
+                <input type="radio" id="necesidad-recordatorios" name="necesidad" value="1">
+                <label for="necesidad-recordatorios">Recordatorios y soporte por WhatsApp</label>
+              </div>
+              <div class="simulador-opcion">
+                <input type="radio" id="necesidad-anexo" name="necesidad" value="2">
+                <label for="necesidad-anexo">Retenciones, un anexo al año y una mini-asesoría</label>
+              </div>
+              <div class="simulador-opcion">
+                <input type="radio" id="necesidad-renta" name="necesidad" value="3">
+                <label for="necesidad-renta">Renta anual, planificación y reportes</label>
+              </div>
+            </fieldset>
+
+            <button class="boton-principal" type="submit">Ver mi plan sugerido</button>
+          </form>
+
+          <!-- Aquí js/servicios.js escribe el resultado orientativo -->
+          <div class="simulador-resultado" role="status" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes (acordeón) -->
+    <section class="seccion seccion-suave">
+      <div class="contenedor contenedor-estrecho">
+        <h2 class="seccion-titulo">Preguntas frecuentes</h2>
+
+        <div class="acordeon">
+          <article class="acordeon-item">
+            <h3>
+              <button class="acordeon-boton" type="button" id="pregunta-1" aria-expanded="false" aria-controls="respuesta-1">¿TributaSmart.ec es el SRI?</button>
+            </h3>
+            <div class="acordeon-panel" id="respuesta-1">
+              <p class="acordeon-contenido">No. Somos una oficina tributaria privada e independiente que gestiona trámites ante el SRI por ti. No estamos afiliados ni representamos al Servicio de Rentas Internas.</p>
+            </div>
+          </article>
+
+          <article class="acordeon-item">
+            <h3>
+              <button class="acordeon-boton" type="button" id="pregunta-2" aria-expanded="false" aria-controls="respuesta-2">¿Cómo funciona si no tienen local?</button>
+            </h3>
+            <div class="acordeon-panel" id="respuesta-2">
+              <p class="acordeon-contenido">Todo es online: escribes por WhatsApp, agendamos tu Smart Check, nos envías tus datos, declaramos y tú apruebas.</p>
+            </div>
+          </article>
+
+          <article class="acordeon-item">
+            <h3>
+              <button class="acordeon-boton" type="button" id="pregunta-3" aria-expanded="false" aria-controls="respuesta-3">¿Qué es el Smart Check?</button>
+            </h3>
+            <div class="acordeon-panel" id="respuesta-3">
+              <p class="acordeon-contenido">Es un diagnóstico tributario de bienvenida: revisamos tu situación y te decimos qué debes presentar y dónde puedes ahorrar legalmente. El primero es gratis.</p>
+            </div>
+          </article>
+
+          <article class="acordeon-item">
+            <h3>
+              <button class="acordeon-boton" type="button" id="pregunta-4" aria-expanded="false" aria-controls="respuesta-4">¿Qué necesito para empezar?</button>
+            </h3>
+            <div class="acordeon-panel" id="respuesta-4">
+              <p class="acordeon-contenido">Tu cédula o RUC y la información del trámite (facturas, comprobantes o gastos). En el Smart Check te decimos exactamente qué enviar.</p>
+            </div>
+          </article>
+
+          <article class="acordeon-item">
+            <h3>
+              <button class="acordeon-boton" type="button" id="pregunta-5" aria-expanded="false" aria-controls="respuesta-5">¿Mis datos están seguros?</button>
+            </h3>
+            <div class="acordeon-panel" id="respuesta-5">
+              <p class="acordeon-contenido">Sí. Los tratamos con reserva, conforme a la Ley Orgánica de Protección de Datos Personales, y solo los usamos para tu trámite.</p>
+            </div>
+          </article>
+
+          <article class="acordeon-item">
+            <h3>
+              <button class="acordeon-boton" type="button" id="pregunta-6" aria-expanded="false" aria-controls="respuesta-6">¿Me garantizan una devolución de impuestos?</button>
+            </h3>
+            <div class="acordeon-panel" id="respuesta-6">
+              <p class="acordeon-contenido">No prometemos montos ni resultados. Revisamos si te corresponde una devolución y, si es así, gestionamos el trámite completo.</p>
+            </div>
+          </article>
+
+          <article class="acordeon-item">
+            <h3>
+              <button class="acordeon-boton" type="button" id="pregunta-7" aria-expanded="false" aria-controls="respuesta-7">¿Qué diferencia hay entre un servicio puntual y un plan?</button>
+            </h3>
+            <div class="acordeon-panel" id="respuesta-7">
+              <p class="acordeon-contenido">El puntual resuelve un trámite (por ejemplo, tu Renta). El plan mensual cubre tus declaraciones recurrentes, recordatorios y asesoría.</p>
+            </div>
+          </article>
+
+          <article class="acordeon-item">
+            <h3>
+              <button class="acordeon-boton" type="button" id="pregunta-8" aria-expanded="false" aria-controls="respuesta-8">¿Cómo pago?</button>
+            </h3>
+            <div class="acordeon-panel" id="respuesta-8">
+              <p class="acordeon-contenido">Por transferencia bancaria.</p>
+            </div>
+          </article>
+
+          <article class="acordeon-item">
+            <h3>
+              <button class="acordeon-boton" type="button" id="pregunta-9" aria-expanded="false" aria-controls="respuesta-9">¿Atienden en todo el Ecuador?</button>
+            </h3>
+            <div class="acordeon-panel" id="respuesta-9">
+              <p class="acordeon-contenido">Sí. Al ser 100% virtuales, atendemos a contribuyentes de cualquier ciudad del país.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie-pagina">
+    <div class="contenedor pie-contenido">
+
+      <!-- Marca -->
+      <div class="pie-marca">
+        <img class="pie-logo" src="images/logo-tributasmart-negativo.svg" alt="TributaSmart.ec" width="220" height="48" loading="lazy">
+        <p class="pie-descriptor">Oficina Tributaria Virtual</p>
+        <p class="pie-eslogan">Impuestos con Estrategia · Declara Fácil con Rosa</p>
+      </div>
+
+      <!-- Enlaces del sitio -->
+      <nav aria-label="Enlaces del pie de página">
+        <h2 class="pie-titulo">Enlaces</h2>
+        <ul class="pie-lista">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <!-- Canales y enlace informativo -->
+      <div>
+        <h2 class="pie-titulo">Síguenos</h2>
+        <ul class="pie-lista">
+          <li><a href="https://wa.me/593958638472?text=Hola%20Rosa%2C%20quiero%20agendar%20mi%20Smart%20Check" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/tributasmart.ec" target="_blank" rel="noopener">Instagram @tributasmart.ec</a></li>
+          <li><a href="https://www.sri.gob.ec" target="_blank" rel="noopener">Portal oficial del SRI</a></li>
+        </ul>
+      </div>
+
+      <!-- Aviso breve y derechos -->
+      <p class="pie-aviso">Sitio académico, sin afiliación al SRI. Precios referenciales.</p>
+      <p class="pie-copyright">© 2026 · Proyecto académico de Desarrollo de Aplicaciones Web · Universidad de Guayaquil · Grupo: Alan Daniel Gutiérrez Muñoz y Jostin Jair Riquelme Quinto.</p>
+
+    </div>
+  </footer>
+
+  <!-- Botones flotantes: WhatsApp y volver arriba (dentro de un aside para que sean una región de la página) -->
+  <aside aria-label="Accesos rápidos">
+    <a class="boton-whatsapp" href="https://wa.me/593958638472?text=Hola%20Rosa%2C%20quiero%20agendar%20mi%20Smart%20Check" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+      </svg>
+    </a>
+    <a class="boton-subir" href="#arriba" aria-label="Volver arriba">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+      </svg>
+    </a>
+  </aside>
+
+  <!-- JavaScript: va al final del body para que el HTML ya exista cuando el JS lo busca -->
+  <script src="js/menu.js"></script>
+  <script src="js/animaciones.js"></script>
+  <script src="js/acordeon.js"></script>
+  <script src="js/servicios.js"></script>
+</body>
+</html>

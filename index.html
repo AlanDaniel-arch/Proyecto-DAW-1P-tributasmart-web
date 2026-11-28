@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TributaSmart.ec · Oficina Tributaria Virtual en Ecuador</title>
+  <meta name="description" content="Declara fácil ante el SRI desde tu celular. Impuestos con Estrategia: IVA, Renta, RUC y anexos, 100% online con Rosa.">
+
+  <!-- Open Graph: vista previa al compartir el enlace en redes y WhatsApp -->
+  <meta property="og:site_name" content="TributaSmart.ec">
+  <meta property="og:title" content="TributaSmart.ec · Oficina Tributaria Virtual en Ecuador">
+  <meta property="og:description" content="Declara fácil ante el SRI desde tu celular. Impuestos con Estrategia: IVA, Renta, RUC y anexos, 100% online con Rosa.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tributasmart-ec.netlify.app/">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:image" content="https://tributasmart-ec.netlify.app/images/og-tributasmart.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TributaSmart.ec: Impuestos con Estrategia. Oficina Tributaria Virtual, 100% online en Ecuador.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Tema guardado: se aplica antes de pintar la página para que el tema oscuro no parpadee en claro -->
+  <script src="js/tema.js"></script>
+
+  <!-- Estilos de la página -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Google Fonts (único recurso externo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body id="arriba">
+
+  <!-- Enlace para saltar directo al contenido (teclado y lectores de pantalla) -->
+  <a class="enlace-saltar" href="#contenido-principal">Saltar al contenido</a>
+
+  <!-- Encabezado: logo y menú de navegación -->
+  <header class="encabezado">
+    <div class="contenedor encabezado-contenido">
+
+      <!-- Logo (el CSS muestra la versión clara u oscura según el tema) -->
+      <a class="logo-enlace" href="index.html" aria-label="TributaSmart.ec, ir al inicio">
+        <img class="logo-claro" src="images/logo-tributasmart.svg" alt="" width="220" height="48">
+        <img class="logo-oscuro" src="images/logo-tributasmart-negativo.svg" alt="" width="220" height="48">
+      </a>
+
+      <!-- Botón hamburguesa (solo se ve en móvil) -->
+      <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Menú">
+        <span class="boton-menu-linea"></span>
+        <span class="boton-menu-linea"></span>
+        <span class="boton-menu-linea"></span>
+      </button>
+
+      <!-- Menú principal -->
+      <nav class="menu" id="menu-principal" aria-label="Menú principal">
+        <ul class="menu-lista">
+          <li><a class="menu-enlace" href="index.html" aria-current="page">Inicio</a></li>
+          <li><a class="menu-enlace" href="servicios.html">Servicios</a></li>
+          <li><a class="menu-enlace" href="galeria.html">Galería</a></li>
+          <li><a class="menu-enlace" href="contacto.html">Contacto</a></li>
+        </ul>
+        <div class="menu-acciones">
+          <!-- Botón de tema claro / oscuro -->
+          <button class="boton-tema" type="button" aria-pressed="false" aria-label="Activar tema oscuro">
+            <svg class="icono-luna" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+            </svg>
+            <svg class="icono-sol" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+            </svg>
+          </button>
+          <a class="boton-principal" href="contacto.html">Smart Check gratis</a>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main id="contenido-principal">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="contenedor hero-contenido">
+        <div class="hero-texto">
+          <p class="etiqueta">Oficina Tributaria Virtual · 100% online en Ecuador</p>
+          <h1 class="hero-titulo">Tu oficina tributaria, en tu celular</h1>
+          <p class="hero-subtitulo">Declara fácil, paga lo justo y vive tranquilo. Nosotros nos encargamos de tus trámites ante el SRI, sin filas y sin sustos.</p>
+          <div class="grupo-botones">
+            <a class="boton-principal" href="https://wa.me/593958638472?text=Hola%20Rosa%2C%20quiero%20agendar%20mi%20Smart%20Check" target="_blank" rel="noopener">Agenda tu Smart Check gratis</a>
+            <a class="boton-secundario" href="servicios.html">Ver servicios</a>
+          </div>
+          <p class="firma-rosa">Declara Fácil con Rosa</p>
+        </div>
+        <img class="hero-imagen" src="images/hero-celular.svg" alt="" width="520" height="520">
+      </div>
+    </section>
+
+    <!-- ¿Te suena familiar? -->
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">¿Te suena familiar?</h2>
+        <div class="cuadricula cuadricula-cuatro">
+          <article class="tarjeta">
+            <img class="tarjeta-icono" src="images/iconos/icono-pregunta.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="tarjeta-titulo">No entiendes lo que te pide el SRI</h3>
+          </article>
+          <article class="tarjeta">
+            <img class="tarjeta-icono" src="images/iconos/icono-calendario.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="tarjeta-titulo">Te enteras de la multa cuando ya es tarde</h3>
+          </article>
+          <article class="tarjeta">
+            <img class="tarjeta-icono" src="images/iconos/icono-monedas.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="tarjeta-titulo">Pagas más impuestos de los que deberías</h3>
+          </article>
+          <article class="tarjeta">
+            <img class="tarjeta-icono" src="images/iconos/icono-chat.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="tarjeta-titulo">No sabes a quién preguntarle</h3>
+          </article>
+        </div>
+        <p class="seccion-cierre">No estás solo. Y tiene solución.</p>
+      </div>
+    </section>
+
+    <!-- Tres pilares -->
+    <section class="seccion seccion-suave">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Nuestros tres pilares</h2>
+        <div class="cuadricula cuadricula-tres">
+          <article class="tarjeta tarjeta-pilar">
+            <img class="tarjeta-icono" src="images/iconos/icono-celular.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="tarjeta-titulo">Rostro humano + sistema digital</h3>
+            <p>La confianza de una asesora de toda la vida con la comodidad del online.</p>
+            <p class="pilar-frase">Declara Fácil con Rosa</p>
+          </article>
+          <article class="tarjeta tarjeta-pilar">
+            <img class="tarjeta-icono" src="images/iconos/icono-estrella.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="tarjeta-titulo">Estrategia, no solo trámite</h3>
+            <p>Te ayudamos a pagar menos, legalmente, y a planificar.</p>
+            <p class="pilar-frase">Impuestos con Estrategia</p>
+          </article>
+          <article class="tarjeta tarjeta-pilar">
+            <img class="tarjeta-icono" src="images/iconos/icono-campana.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="tarjeta-titulo">Orden y tranquilidad proactiva</h3>
+            <p>Te avisamos antes de cada vencimiento para que nunca te llegue una multa por olvido.</p>
+            <p class="pilar-frase">Orden Tributario</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona en 4 pasos -->
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Cómo funciona en 4 pasos</h2>
+        <ol class="pasos-lista">
+          <li class="paso">
+            <img class="paso-icono" src="images/iconos/icono-chat.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="paso-titulo">Escribes por WhatsApp</h3>
+            <p>Cuéntame qué necesitas del SRI y te digo en minutos cómo lo resolvemos.</p>
+          </li>
+          <li class="paso">
+            <img class="paso-icono" src="images/iconos/icono-calendario.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="paso-titulo">Agendamos tu Smart Check</h3>
+            <p>Revisamos tu situación tributaria y detectamos ahorros u obligaciones pendientes.</p>
+          </li>
+          <li class="paso">
+            <img class="paso-icono" src="images/iconos/icono-documento.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="paso-titulo">Me envías tus datos</h3>
+            <p>Facturas, comprobantes o gastos: todo por el celular, con total confidencialidad.</p>
+          </li>
+          <li class="paso">
+            <img class="paso-icono" src="images/iconos/icono-check.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="paso-titulo">Yo declaro y tú apruebas</h3>
+            <p>Preparo tu declaración, tú la revisas y solo entonces se presenta.</p>
+          </li>
+        </ol>
+        <p class="seccion-enlace"><a class="boton-secundario" href="galeria.html">Conoce cómo funciona</a></p>
+      </div>
+    </section>
+
+    <!-- Hola, soy Rosa -->
+    <section class="seccion seccion-suave">
+      <div class="contenedor">
+        <article class="tarjeta-rosa">
+          <img class="rosa-imagen" src="images/rosa-ilustracion.svg" alt="Ilustración de Rosa, la cara visible de TributaSmart.ec, en los colores de la marca" width="400" height="400" loading="lazy">
+          <div class="rosa-texto">
+            <h2 class="seccion-titulo">Hola, soy Rosa</h2>
+            <p class="rosa-destacado">Y esta es tu Oficina Tributaria Virtual.</p>
+            <p>Creé TributaSmart.ec para que lidiar con el SRI deje de quitarte tiempo y tranquilidad. Traduzco lo complicado a palabras simples, me anticipo a tus vencimientos y busco que pagues solo lo justo, siempre dentro de la ley.</p>
+            <p>Acompaño a personas y pequeños negocios de todo el Ecuador con sus trámites del SRI, de forma 100% virtual. Tú me escribes por WhatsApp, yo te explico cada paso y lo resolvemos en equipo, sin papeleos.</p>
+            <p class="rosa-cierre">Impuestos con Estrategia. <span class="firma-rosa">Declara Fácil con Rosa.</span></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Misión y visión -->
+    <section class="seccion">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Nuestra misión y visión</h2>
+        <div class="cuadricula cuadricula-dos">
+          <article class="tarjeta">
+            <h3 class="tarjeta-titulo">Misión</h3>
+            <p>Ayudar a personas, profesionales y emprendedores del Ecuador a cumplir y optimizar sus obligaciones con el SRI de forma simple, ordenada y 100% en línea, transformando un trámite que genera estrés en una experiencia clara, humana y estratégica.</p>
+          </article>
+          <article class="tarjeta">
+            <h3 class="tarjeta-titulo">Visión</h3>
+            <p>Ser la oficina tributaria virtual de referencia para personas naturales y pequeños negocios en Ecuador: la marca en la que el contribuyente piensa primero cuando escucha “SRI”, reconocida por convertir el orden tributario en tranquilidad y por poner rostro y cercanía a un servicio históricamente impersonal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="seccion seccion-suave">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Nuestros valores</h2>
+        <div class="cuadricula cuadricula-cinco">
+          <article class="tarjeta">
+            <img class="tarjeta-icono" src="images/iconos/icono-lupa.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="tarjeta-titulo">Claridad</h3>
+            <p>Traducimos el lenguaje del SRI a palabras que cualquiera entiende. Si no entendiste, no terminamos el trabajo.</p>
+          </article>
+          <article class="tarjeta">
+            <img class="tarjeta-icono" src="images/iconos/icono-corazon.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="tarjeta-titulo">Cercanía</h3>
+            <p>Detrás de la pantalla hay una persona real, Rosa, que responde con nombre y rostro.</p>
+          </article>
+          <article class="tarjeta">
+            <img class="tarjeta-icono" src="images/iconos/icono-check.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="tarjeta-titulo">Rigor</h3>
+            <p>Cumplimos estrictamente la normativa ecuatoriana; optimizamos siempre dentro de la ley.</p>
+          </article>
+          <article class="tarjeta">
+            <img class="tarjeta-icono" src="images/iconos/icono-calendario.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="tarjeta-titulo">Orden</h3>
+            <p>Nos anticipamos a los vencimientos. No te enteras de una multa por nosotros.</p>
+          </article>
+          <article class="tarjeta">
+            <img class="tarjeta-icono" src="images/iconos/icono-candado.svg" alt="" width="64" height="64" loading="lazy">
+            <h3 class="tarjeta-titulo">Confidencialidad</h3>
+            <p>Tratamos tus datos con reserva, conforme a la Ley Orgánica de Protección de Datos Personales.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Llamado a la acción final -->
+    <section class="cta-final">
+      <div class="contenedor cta-final-contenido">
+        <h2 class="cta-final-titulo">Declara fácil, paga lo justo y vive tranquilo</h2>
+        <p>¿Tienes dudas sobre tu situación tributaria? Escríbeme y agendamos tu Smart Check gratis.</p>
+        <div class="grupo-botones">
+          <a class="boton-principal" href="https://wa.me/593958638472?text=Hola%20Rosa%2C%20quiero%20agendar%20mi%20Smart%20Check" target="_blank" rel="noopener">Agenda tu Smart Check gratis</a>
+          <a class="boton-secundario" href="servicios.html">Ver servicios y precios</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie-pagina">
+    <div class="contenedor pie-contenido">
+
+      <!-- Marca -->
+      <div class="pie-marca">
+        <img class="pie-logo" src="images/logo-tributasmart-negativo.svg" alt="TributaSmart.ec" width="220" height="48" loading="lazy">
+        <p class="pie-descriptor">Oficina Tributaria Virtual</p>
+        <p class="pie-eslogan">Impuestos con Estrategia · Declara Fácil con Rosa</p>
+      </div>
+
+      <!-- Enlaces del sitio -->
+      <nav aria-label="Enlaces del pie de página">
+        <h2 class="pie-titulo">Enlaces</h2>
+        <ul class="pie-lista">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <!-- Canales y enlace informativo -->
+      <div>
+        <h2 class="pie-titulo">Síguenos</h2>
+        <ul class="pie-lista">
+          <li><a href="https://wa.me/593958638472?text=Hola%20Rosa%2C%20quiero%20agendar%20mi%20Smart%20Check" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/tributasmart.ec" target="_blank" rel="noopener">Instagram @tributasmart.ec</a></li>
+          <li><a href="https://www.sri.gob.ec" target="_blank" rel="noopener">Portal oficial del SRI</a></li>
+        </ul>
+      </div>
+
+      <!-- Aviso breve y derechos -->
+      <p class="pie-aviso">Sitio académico, sin afiliación al SRI. Precios referenciales.</p>
+      <p class="pie-copyright">© 2026 · Proyecto académico de Desarrollo de Aplicaciones Web · Universidad de Guayaquil · Grupo: Alan Daniel Gutiérrez Muñoz y Jostin Jair Riquelme Quinto.</p>
+
+    </div>
+  </footer>
+
+  <!-- Botones flotantes: WhatsApp y volver arriba (dentro de un aside para que sean una región de la página) -->
+  <aside aria-label="Accesos rápidos">
+    <a class="boton-whatsapp" href="https://wa.me/593958638472?text=Hola%20Rosa%2C%20quiero%20agendar%20mi%20Smart%20Check" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+      </svg>
+    </a>
+    <a class="boton-subir" href="#arriba" aria-label="Volver arriba">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+      </svg>
+    </a>
+  </aside>
+
+  <!-- JavaScript: va al final del body para que el HTML ya exista cuando el JS lo busca -->
+  <script src="js/menu.js"></script>
+  <script src="js/animaciones.js"></script>
+</body>
+</html>

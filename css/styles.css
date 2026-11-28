@@ -1,0 +1,1482 @@
+/* ==========================================================================
+   TributaSmart.ec · css/styles.css
+   Orden: reseteo básico → variables → base → layout → componentes → mensajes → responsive.
+   Índice:
+   Reseteo básico (al inicio, antes de las variables)
+   1. Variables
+   2. Base y tipografía
+   3. Contenedor y utilidades
+   4. Header y menú
+   5. Hero y cabeceras
+   6. Secciones y tarjetas
+   7. Servicios y planes
+   8. Galería
+   9. Botones
+   10. Formulario
+   11. Mensajes .error y .correcto
+   12. Footer y botones flotantes
+   13. Animaciones
+   14. Tema oscuro
+   15. Media queries (mobile first: tablet 768px y escritorio 1024px)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   RESETEO BÁSICO
+   Reglas mínimas para que todos los navegadores empiecen igual.
+   ========================================================================== */
+
+html { -webkit-text-size-adjust: 100%; }   /* en celulares el navegador no agranda el texto por su cuenta al girar la pantalla */
+body { margin: 0; }                        /* el navegador trae 8px de margen en el body: aquí se quita */
+
+/* Los controles del formulario usan la fuente, el interlineado y el color de la página (por defecto traen los suyos) */
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  margin: 0;                               /* Safari y Firefox les agregan margen */
+}
+
+button::-moz-focus-inner { border-style: none; padding: 0; }   /* Firefox dibuja un borde interno en los botones */
+
+
+/* ==========================================================================
+   1. VARIABLES
+   ========================================================================== */
+
+/* Variables CSS (custom properties): se usan con var(--nombre). Si cambias un valor aquí, cambia en todo el sitio */
+:root {
+  /* Paleta de la marca */
+  --color-petroleo: #0F3D4A;
+  --color-teal: #15B8A9;
+  --color-rosa: #EE5D82;
+  --color-verde: #2BAE66;
+  --color-marfil: #F7F3EC;
+  --color-carbon: #1E2A2E;
+  --color-blanco: #FFFFFF;
+  /* Derivados accesibles (WCAG AA sobre marfil) */
+  --color-teal-texto: #0E7C72;
+  --color-rosa-texto: #C2385F;
+  --color-verde-texto: #1E7F4B;
+  --color-error: #B42318;
+  --color-gris: #5B6B70;
+  /* Roles semánticos (tema claro) */
+  --fondo: var(--color-marfil);
+  --superficie: var(--color-blanco);
+  --texto: var(--color-carbon);
+  --texto-suave: var(--color-gris);
+  --titulo: var(--color-petroleo);
+  --primario: var(--color-petroleo);
+  --acento: var(--color-teal);
+  --enlace: var(--color-teal-texto);
+  --boton-fondo: var(--color-teal);
+  --boton-texto: var(--color-carbon);
+  --exito: var(--color-verde-texto);
+  --error: var(--color-error);
+  --borde: #D9D3C7;
+  /* Tipografía */
+  --fuente-titulos: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  --fuente-texto: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+  --fuente-firma: 'Caveat', 'Comic Sans MS', cursive;
+  --texto-h1: 4.8rem;
+  --texto-h2: 3.6rem;
+  --texto-h3: 2.4rem;
+  --texto-small: 1.4rem;
+  --texto-firma: 2.8rem;
+  /* Tamaños de texto para móvil (los de arriba son para tablet y escritorio) */
+  --texto-h1-movil: 3.2rem;
+  --texto-h2-movil: 2.6rem;
+  --texto-h3-movil: 2rem;
+  --texto-small-movil: 1.3rem;
+  --texto-firma-movil: 2.4rem;
+  /* Espaciado (escala de 0.4rem) */
+  --espacio-xs: 0.4rem;
+  --espacio-s: 0.8rem;
+  --espacio-m: 1.6rem;
+  --espacio-l: 2.4rem;
+  --espacio-xl: 4rem;
+  --espacio-xxl: 8rem;
+  --ancho-max: 120rem;
+  /* Radios, bordes y sombras */
+  --radio-s: 0.8rem;
+  --radio-m: 1.2rem;
+  --radio-l: 1.6rem;
+  --radio-pill: 99rem;
+  --borde-fino: 1px solid var(--borde);
+  --sombra-s: 0 0.2rem 0.8rem rgba(15, 61, 74, 0.08);
+  --sombra-m: 0 0.8rem 2.4rem rgba(15, 61, 74, 0.12);
+  --foco: 0 0 0 3px rgba(21, 184, 169, 0.6);
+  /* Movimiento */
+  --transicion: 0.3s ease-out;
+  --transicion-lenta: 0.6s ease-out;
+  /* Colores de apoyo */
+  --fondo-suave: #F0EADD;                       /* franjas alternas de sección */
+  --teal-suave: rgba(21, 184, 169, 0.14);       /* fondo de íconos y etiquetas */
+  --marfil-suave: rgba(247, 243, 236, 0.84);    /* texto secundario sobre petróleo */
+  --linea-oscura: rgba(247, 243, 236, 0.2);     /* líneas sobre petróleo */
+  --velo: rgba(7, 20, 25, 0.85);                /* fondo del lightbox */
+  --circulo-decorativo: rgba(7, 20, 25, 0.3);   /* círculo de fondo: oscurece el petróleo (no resta contraste al texto) */
+  --alto-encabezado: 7rem;
+}
+
+/* Tema oscuro: se activa con <html data-tema="oscuro"> desde JS */
+[data-tema="oscuro"] {
+  --fondo: #0B1F26;
+  --superficie: #13303A;
+  --texto: #E8EEF0;
+  --texto-suave: #A9B8BD;
+  --titulo: #E8EEF0;
+  --primario: #071419;
+  --acento: #15B8A9;
+  --enlace: #15B8A9;
+  --boton-fondo: #15B8A9;
+  --boton-texto: #0B1F26;
+  --exito: #3FD08A;
+  --error: #FF8A80;
+  --borde: #24495A;
+  --color-rosa: #F28CA6;
+  --sombra-s: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.3);
+  --sombra-m: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.4);
+  --fondo-suave: #0F2A33;
+  --teal-suave: rgba(21, 184, 169, 0.2);
+  --circulo-decorativo: rgba(21, 184, 169, 0.12);   /* en oscuro el fondo ya es muy oscuro: se tiñe de teal */
+}
+
+/* Quien prefiere menos movimiento: las transiciones duran 0 segundos */
+@media (prefers-reduced-motion: reduce) {
+  :root { --transicion: 0s; --transicion-lenta: 0s; }
+}
+
+
+/* ==========================================================================
+   2. BASE Y TIPOGRAFÍA
+   ========================================================================== */
+
+html {
+  font-size: 62.5%;           /* 1rem = 10px: así 1.6rem = 16px */
+  box-sizing: border-box;     /* el padding y el borde cuentan dentro del ancho */
+  scroll-behavior: smooth;    /* los enlaces a un ancla (#...) se desplazan suavemente */
+  scroll-padding-top: 9rem;   /* deja espacio para el menú fijo al saltar a un ancla */
+}
+*,
+*::before,
+*::after { box-sizing: inherit; }   /* todos los elementos heredan border-box de html */
+
+body {
+  font-family: var(--fuente-texto);
+  font-size: 1.6rem;
+  line-height: 1.6;           /* interlineado cómodo para leer */
+  color: var(--texto);
+  background-color: var(--fondo);
+}
+
+h1, h2, h3, p, ul, ol, figure, fieldset { margin: 0; }   /* sin márgenes del navegador: el espacio lo controlan gap y padding */
+ul, ol { padding: 0; list-style: none; }   /* sin viñetas ni sangría: las listas se acomodan con flex o grid */
+
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+  line-height: 1.2;
+  color: var(--titulo);
+}
+h1 { font-size: var(--texto-h1-movil); font-weight: 700; }
+h2 { font-size: var(--texto-h2-movil); font-weight: 600; }
+h3 { font-size: var(--texto-h3-movil); font-weight: 600; }
+
+a { color: var(--enlace); }
+img { display: block; max-width: 100%; height: auto; }   /* la imagen nunca se sale de su contenedor */
+button { cursor: pointer; }
+
+/* Foco visible para quien navega con teclado */
+:focus-visible {
+  outline: 2px solid transparent;   /* visible en modo de alto contraste */
+  box-shadow: var(--foco);
+}
+
+
+/* ==========================================================================
+   3. CONTENEDOR Y UTILIDADES
+   ========================================================================== */
+
+/* Contenedor centrado: en pantallas pequeñas ocupa todo el ancho y en grandes nunca pasa de 120rem */
+.contenedor {
+  width: 100%;                      /* ocupa el ancho disponible */
+  max-width: var(--ancho-max);      /* pero nunca más de 120rem (1200px) */
+  margin: 0 auto;                   /* auto a los lados lo centra */
+  padding: 0 var(--espacio-m);      /* aire a los lados para que el texto no toque el borde */
+}
+.contenedor-estrecho { max-width: 80rem; }
+
+/* Enlace "Saltar al contenido": solo aparece al enfocarlo con Tab */
+.enlace-saltar {
+  position: absolute;
+  top: -10rem;                      /* fuera de la pantalla hasta que recibe el foco */
+  left: var(--espacio-m);
+  z-index: 200;
+  padding: 1.2rem 2rem;
+  font-weight: 600;
+  color: var(--color-marfil);
+  background-color: var(--primario);
+  border-radius: var(--radio-s);
+  transition: top var(--transicion);
+}
+.enlace-saltar:focus { top: var(--espacio-m); }
+
+.grupo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-m);
+}
+
+/* Cuadrículas: 1 columna en móvil; las columnas extra se agregan en la sección 15 */
+.cuadricula {
+  display: grid;
+  gap: var(--espacio-l);
+}
+
+/* Etiqueta pequeña sobre los títulos (hero y cabeceras) */
+.etiqueta {
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;            /* separa las letras: se lee mejor en mayúsculas */
+  text-transform: uppercase;
+  color: var(--color-teal);
+}
+
+/* Firma manuscrita (solo Caveat) */
+.firma-rosa {
+  font-family: var(--fuente-firma);
+  font-size: var(--texto-firma-movil);
+  line-height: 1.2;
+  color: var(--color-rosa);
+}
+
+
+/* ==========================================================================
+   4. HEADER Y MENÚ
+   ========================================================================== */
+
+/* Menú fijo: se queda arriba al hacer scroll */
+.encabezado {
+  position: sticky;                 /* se queda pegado arriba al hacer scroll */
+  top: 0;
+  z-index: 100;                     /* por encima del contenido que pasa por debajo */
+  background-color: var(--superficie);
+  border-bottom: var(--borde-fino);
+  box-shadow: var(--sombra-s);
+}
+
+.encabezado-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--alto-encabezado);
+}
+
+.logo-enlace { display: block; }
+.logo-claro,
+.logo-oscuro { width: auto; height: 4rem; }
+.logo-oscuro { display: none; }   /* se muestra en el tema oscuro (sección 14) */
+
+/* Botón hamburguesa: solo móvil y tablet */
+.boton-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 4.8rem;
+  height: 4.8rem;
+  padding: 0;
+  background-color: transparent;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-s);
+}
+
+.boton-menu-linea {
+  display: block;
+  width: 2.4rem;
+  height: 0.3rem;
+  background-color: var(--titulo);
+  border-radius: var(--radio-pill);
+  transition: transform var(--transicion), opacity var(--transicion);
+}
+
+/* Las tres líneas se convierten en una X cuando el menú está abierto */
+.boton-menu[aria-expanded="true"] .boton-menu-linea:nth-child(1) { transform: translateY(0.8rem) rotate(45deg); }
+.boton-menu[aria-expanded="true"] .boton-menu-linea:nth-child(2) { opacity: 0; }
+.boton-menu[aria-expanded="true"] .boton-menu-linea:nth-child(3) { transform: translateY(-0.8rem) rotate(-45deg); }
+
+/* Menú desplegable en móvil: oculto hasta que JS agrega la clase menu-abierto */
+.menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100vh - var(--alto-encabezado));   /* nunca más alto que la pantalla; si falta espacio, se desplaza */
+  padding: var(--espacio-l) var(--espacio-m);
+  overflow-y: auto;
+  background-color: var(--superficie);
+  border-bottom: var(--borde-fino);
+  box-shadow: var(--sombra-m);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-1rem);     /* empieza un poco más arriba y baja al abrirse */
+  transition: opacity var(--transicion), transform var(--transicion), visibility var(--transicion);
+}
+.menu-abierto {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
+
+.menu-enlace {
+  display: inline-block;
+  padding: var(--espacio-s) 0;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: var(--texto);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: color var(--transicion), border-color var(--transicion);
+}
+.menu-enlace:hover { color: var(--enlace); }
+/* Enlace de la página actual (lo marca aria-current="page" en el HTML) */
+.menu-enlace[aria-current="page"] {
+  color: var(--enlace);
+  border-bottom-color: var(--acento);
+}
+
+.menu-acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-m);
+  margin-top: var(--espacio-l);
+}
+.menu-acciones .boton-principal {
+  flex: 1;
+  padding: 1rem 1.8rem;
+  font-size: 1.5rem;
+}
+
+/* Botón de cambio de tema */
+.boton-tema {
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  color: var(--titulo);
+  background-color: transparent;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  transition: background-color var(--transicion);
+}
+.boton-tema:hover { background-color: var(--teal-suave); }
+.icono-luna,
+.icono-sol { width: 2.2rem; height: 2.2rem; }
+.icono-sol { display: none; }     /* el sol se muestra en el tema oscuro (sección 14) */
+
+
+/* ==========================================================================
+   5. HERO Y CABECERAS DE PÁGINA
+   ========================================================================== */
+
+/* Hero y cabecera de las páginas internas: bloque petróleo con texto marfil */
+.hero,
+.cabecera-pagina {
+  position: relative;
+  overflow: hidden;
+  color: var(--color-marfil);
+  background-color: var(--primario);
+}
+.hero-contenido {
+  position: relative;
+  display: grid;
+  gap: var(--espacio-xl);
+  align-items: center;
+}
+.hero-texto {
+  display: grid;
+  gap: var(--espacio-m);
+  justify-items: start;
+}
+.hero-titulo,
+.cabecera-titulo { color: var(--color-marfil); }
+.hero-subtitulo {
+  font-size: 1.8rem;
+  color: var(--marfil-suave);
+}
+.hero-imagen {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+/* Círculo decorativo de fondo (hero, cabeceras y CTA final) */
+.hero::before,
+.cabecera-pagina::before,
+.cta-final-contenido::before {
+  content: "";
+  position: absolute;
+  top: -14rem;
+  right: -12rem;                    /* el círculo se sale del bloque a propósito */
+  width: 40rem;
+  height: 40rem;
+  background-color: var(--circulo-decorativo);
+  border-radius: 50%;
+}
+
+/* Cabecera de las páginas internas (el fondo está junto al hero; el título, junto a .hero-titulo) */
+.cabecera-pagina .contenedor {
+  position: relative;
+  display: grid;
+  gap: var(--espacio-m);
+}
+.cabecera-texto {
+  max-width: 64rem;
+  font-size: 1.8rem;
+  color: var(--marfil-suave);
+}
+
+
+/* ==========================================================================
+   6. SECCIONES Y TARJETAS (y piezas compartidas con las otras páginas)
+   ========================================================================== */
+
+/* Secciones, hero, cabeceras y llamado final: aire arriba y abajo */
+.seccion,
+.hero,
+.cta-final,
+.cabecera-pagina { padding: var(--espacio-xl) 0; }
+.seccion-suave { background-color: var(--fondo-suave); }
+
+/* El contenido de cada sección va en una columna; gap separa título, texto y tarjetas */
+.seccion .contenedor {
+  display: grid;
+  gap: var(--espacio-l);
+}
+
+.seccion-titulo,
+.seccion-intro,
+.seccion-cierre,
+.seccion-enlace { text-align: center; }
+
+/* Subrayado corto en teal bajo cada título de sección */
+.seccion-titulo::after {
+  content: "";
+  display: block;
+  width: 6rem;
+  height: 0.4rem;
+  margin: var(--espacio-s) auto 0;
+  background-color: var(--acento);
+  border-radius: var(--radio-pill);
+}
+
+.seccion-intro {
+  max-width: 64rem;
+  margin: 0 auto;
+  font-size: 1.8rem;
+  color: var(--texto-suave);
+}
+
+.seccion-cierre {
+  width: fit-content;               /* el ancho se ajusta al texto */
+  margin: 0 auto;
+  padding-bottom: var(--espacio-xs);
+  font-family: var(--fuente-titulos);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--titulo);
+  border-bottom: 3px solid var(--color-rosa);
+}
+
+/* Tarjetas: misma base para todas */
+.tarjeta,
+.tarjeta-servicio,
+.tarjeta-plan,
+.tarjeta-simulador,
+.tarjeta-rosa,
+.tarjeta-pieza,
+.paso {
+  background-color: var(--superficie);
+  border: var(--borde-fino);
+  border-radius: var(--radio-l);
+  box-shadow: var(--sombra-s);
+}
+
+/* Las tarjetas se elevan un poco al pasar el cursor */
+.tarjeta,
+.tarjeta-servicio,
+.tarjeta-plan,
+.tarjeta-pieza,
+.paso {
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+.tarjeta:hover,
+.tarjeta-servicio:hover,
+.tarjeta-plan:hover,
+.tarjeta-pieza:hover,
+.paso:hover {
+  transform: translateY(-0.4rem);
+  box-shadow: var(--sombra-m);
+}
+
+/* Contenido de la tarjeta en una columna (las de servicios tienen el mismo diseño) */
+.tarjeta,
+.tarjeta-servicio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-s);
+  padding: var(--espacio-l);
+}
+.tarjeta-icono,
+.paso-icono {
+  width: 6.4rem;
+  height: 6.4rem;
+  padding: 1.2rem;
+  background-color: var(--teal-suave);
+  border-radius: var(--radio-m);
+}
+.tarjeta-titulo,
+.paso-titulo { font-size: var(--texto-h3-movil); }
+
+/* Pilares: línea teal arriba para distinguirlos de las demás tarjetas */
+.tarjeta-pilar { border-top: 4px solid var(--acento); }
+.pilar-frase {
+  margin-top: auto;
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  color: var(--enlace);
+}
+
+/* Pasos numerados (lista ordenada con contador CSS) */
+.pasos-lista {
+  display: grid;
+  gap: var(--espacio-l);
+  counter-reset: paso;              /* empieza el contador de pasos en cero */
+}
+.paso {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-s);
+  padding: var(--espacio-l);
+  counter-increment: paso;          /* cada paso suma 1 al contador */
+}
+.paso::before {
+  content: counter(paso);           /* escribe el número del contador */
+  position: absolute;
+  top: var(--espacio-m);
+  right: var(--espacio-m);
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  color: var(--color-marfil);
+  background-color: var(--primario);
+  border-radius: 50%;
+}
+
+/* Hola, soy Rosa */
+.tarjeta-rosa {
+  display: grid;
+  gap: var(--espacio-l);
+  align-items: center;
+  padding: var(--espacio-l);
+  box-shadow: var(--sombra-m);
+}
+.rosa-imagen {
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 auto;
+  border-radius: var(--radio-l);
+}
+.rosa-texto {
+  display: grid;
+  gap: var(--espacio-m);
+}
+.rosa-texto .seccion-titulo { text-align: left; }
+.rosa-texto .seccion-titulo::after { margin-left: 0; }
+.rosa-destacado {
+  font-family: var(--fuente-titulos);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--enlace);
+}
+.rosa-cierre {
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  color: var(--titulo);
+}
+.rosa-cierre .firma-rosa {
+  display: block;
+  margin-top: var(--espacio-xs);
+  font-size: var(--texto-firma);
+}
+
+/* Llamado a la acción final: tarjeta petróleo sobre fondo claro (así no se funde con el footer) */
+.cta-final-contenido {
+  position: relative;
+  display: grid;
+  gap: var(--espacio-m);
+  justify-items: center;
+  width: calc(100% - 2 * var(--espacio-m));
+  max-width: calc(var(--ancho-max) - 2 * var(--espacio-l));
+  padding: var(--espacio-xl) var(--espacio-l);
+  overflow: hidden;
+  text-align: center;
+  color: var(--color-marfil);
+  background-color: var(--primario);
+  border-radius: var(--radio-l);
+  box-shadow: var(--sombra-m);
+}
+.cta-final-contenido > * { position: relative; }   /* el texto queda por encima del círculo decorativo */
+.cta-final-titulo {
+  max-width: 52rem;
+  color: var(--color-marfil);
+}
+.cta-final .grupo-botones { justify-content: center; }
+
+
+/* ==========================================================================
+   7. SERVICIOS Y PLANES
+   ========================================================================== */
+
+/* Filtro por categoría */
+.filtro-servicios {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-s);
+}
+.boton-filtro {
+  padding: 0.8rem 1.8rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--titulo);
+  background-color: var(--superficie);
+  border: 1px solid var(--texto-suave);
+  border-radius: var(--radio-pill);
+  transition: background-color var(--transicion), color var(--transicion), border-color var(--transicion);
+}
+.boton-filtro:hover { background-color: var(--teal-suave); }
+.boton-filtro-activo,
+.boton-filtro-activo:hover {
+  color: var(--boton-texto);
+  background-color: var(--boton-fondo);
+  border-color: var(--boton-fondo);
+}
+
+.filtro-resumen {
+  font-size: var(--texto-small);
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* Tarjetas de servicios puntuales (su base está en la sección 6, junto a .tarjeta) */
+.tarjeta-servicio[hidden] { display: none; }   /* el filtro las oculta con el atributo hidden */
+
+.servicio-categoria {
+  align-self: flex-start;
+  padding: 0.2rem 1rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--titulo);
+  background-color: var(--teal-suave);
+  border-radius: var(--radio-pill);
+}
+.servicio-precio { margin-top: auto; }
+.precio-valor {
+  font-family: var(--fuente-titulos);
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--titulo);
+}
+.precio-prefijo,
+.precio-nota,
+.servicio-detalle {
+  font-size: var(--texto-small);
+  color: var(--texto-suave);
+}
+.servicio-consulta { margin-top: auto; }
+.servicio-consulta a { font-weight: 600; }
+
+.nota-precios {
+  max-width: 64rem;
+  margin: 0 auto;
+  font-size: var(--texto-small-movil);
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* Planes mensuales */
+.tarjeta-plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-m);
+  padding: var(--espacio-l);
+  border-width: 2px;
+}
+.tarjeta-plan-destacada {
+  border-color: var(--acento);
+  box-shadow: var(--sombra-m);
+}
+.plan-etiqueta {
+  align-self: flex-start;
+  padding: var(--espacio-xs) 1.2rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-blanco);
+  background-color: var(--color-rosa-texto);   /* único acento rosa del bloque */
+  border-radius: var(--radio-pill);
+}
+.plan-para { color: var(--texto-suave); }
+.plan-precio {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espacio-xs);
+}
+.plan-lista {
+  display: grid;
+  gap: var(--espacio-s);
+}
+.plan-lista li {
+  position: relative;
+  padding-left: 2.8rem;
+}
+/* Visto dibujado con bordes (sin imágenes ni fuentes de íconos) */
+.plan-lista li::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  left: 0.6rem;
+  width: 0.8rem;
+  height: 1.4rem;
+  border: solid var(--exito);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+.tarjeta-plan .boton-principal,
+.tarjeta-plan .boton-secundario { margin-top: auto; }
+
+/* Simulador "¿Qué plan me conviene?" */
+.tarjeta-simulador {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--espacio-l);
+}
+.simulador {
+  display: grid;
+  gap: var(--espacio-l);
+}
+.simulador .boton-principal { justify-self: start; }
+.simulador-pregunta {
+  display: grid;
+  gap: var(--espacio-s);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.simulador-pregunta legend {
+  margin-bottom: var(--espacio-s);
+  padding: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--titulo);
+}
+.simulador-opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-s);
+  padding: 1.2rem 1.6rem;
+  border: var(--borde-fino);
+  border-radius: var(--radio-m);
+  transition: background-color var(--transicion), border-color var(--transicion);
+}
+.simulador-opcion:hover { background-color: var(--teal-suave); }
+.simulador-opcion:has(input:checked) {
+  background-color: var(--teal-suave);
+  border-color: var(--acento);
+}
+.simulador-opcion input {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--enlace);
+}
+.simulador-opcion label {
+  flex: 1;
+  cursor: pointer;
+}
+.simulador-resultado {
+  margin-top: var(--espacio-l);
+  padding: var(--espacio-m) var(--espacio-l);
+  background-color: var(--teal-suave);
+  border-left: 4px solid var(--acento);
+  border-radius: var(--radio-m);
+}
+.simulador-resultado:empty { display: none; }
+.simulador-resultado p + p { margin-top: var(--espacio-s); }
+.simulador-resultado-titulo {
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  color: var(--titulo);
+}
+.simulador-resultado .boton-principal { margin-top: var(--espacio-m); }
+
+/* Acordeón de preguntas frecuentes */
+.acordeon {
+  display: grid;
+  gap: var(--espacio-s);
+}
+.acordeon-item {
+  background-color: var(--superficie);
+  border: var(--borde-fino);
+  border-radius: var(--radio-m);
+  box-shadow: var(--sombra-s);
+}
+.acordeon-boton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-m);
+  width: 100%;
+  padding: 1.6rem 2rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--titulo);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radio-m);
+}
+/* Flecha dibujada con bordes; gira al abrir */
+.acordeon-boton::after {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: solid var(--enlace);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+  transition: transform var(--transicion);
+}
+.acordeon-abierto .acordeon-boton::after { transform: rotate(-135deg); }
+
+/* Panel: la fila de la cuadrícula pasa de 0fr a 1fr para animar la altura */
+.acordeon-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--transicion), padding-bottom var(--transicion), visibility var(--transicion);
+}
+.acordeon-contenido {
+  min-height: 0;
+  padding: 0 2rem;
+  overflow: hidden;
+}
+.acordeon-abierto .acordeon-panel {
+  grid-template-rows: 1fr;
+  padding-bottom: 2rem;
+  visibility: visible;
+}
+
+
+/* ==========================================================================
+   8. GALERÍA
+   ========================================================================== */
+
+/* Slideshow: ventana arriba y controles (flechas + puntos) debajo */
+.slideshow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;   /* flecha | puntos | flecha */
+  gap: var(--espacio-m);
+  align-items: center;
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+.slideshow-ventana {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  background-color: var(--superficie);
+  border: var(--borde-fino);
+  border-radius: var(--radio-l);
+  box-shadow: var(--sombra-m);
+}
+/* El carril es una fila de diapositivas; JS lo mueve con transform */
+.slideshow-carril {
+  display: flex;
+  transition: transform var(--transicion-lenta);
+}
+.diapositiva {
+  flex: 0 0 100%;                   /* cada diapositiva mide el 100% del carril y no se encoge */
+  min-width: 0;
+}
+.diapositiva-imagen { width: 100%; }
+.diapositiva-texto {
+  display: grid;
+  gap: var(--espacio-s);
+  padding: var(--espacio-l);
+  text-align: center;
+}
+.diapositiva-titulo { font-size: var(--texto-h3-movil); }
+
+.slideshow-flecha {
+  display: grid;
+  place-items: center;
+  width: 4.8rem;
+  height: 4.8rem;
+  padding: 0;
+  color: var(--boton-texto);
+  background-color: var(--boton-fondo);
+  border: 0;
+  border-radius: 50%;
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+.slideshow-flecha:hover {
+  transform: scale(1.08);
+  box-shadow: var(--sombra-m);
+}
+.slideshow-flecha-anterior { grid-column: 1; grid-row: 2; }
+.slideshow-flecha-siguiente { grid-column: 3; grid-row: 2; }
+.slideshow-puntos {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem;
+}
+/* Cada punto mide 2.4rem para que sea fácil de tocar; el círculo visible es el contenido */
+.slideshow-punto {
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0.6rem;
+  background-color: var(--texto-suave);
+  background-clip: content-box;     /* el color solo se pinta dentro del padding: el punto se ve pequeño pero el botón mide 2.4rem */
+  border: 0;
+  border-radius: 50%;
+  transition: padding var(--transicion), background-color var(--transicion);
+}
+/* El punto activo es más grande y de otro color; el botón mantiene sus 2.4rem (no tapa al vecino) */
+.slideshow-punto[aria-current="true"] {
+  padding: 0.4rem;
+  background-color: var(--enlace);
+}
+
+/* Cuadrícula de piezas de la marca (fondo, borde y elevación al pasar el cursor: sección 6) */
+.tarjeta-pieza { overflow: hidden; }
+.pieza-enlace {
+  display: block;
+  overflow: hidden;
+}
+.pieza-enlace:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: -3px;
+  box-shadow: none;
+}
+.pieza-imagen {
+  width: 100%;
+  transition: transform var(--transicion-lenta);
+}
+.pieza-enlace:hover .pieza-imagen { transform: scale(1.05); }
+.pieza-titulo {
+  padding: var(--espacio-m);
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  color: var(--titulo);
+}
+
+/* Lightbox: imagen ampliada dentro de un <dialog> (el navegador cierra con Esc) */
+.lightbox {
+  width: min(92%, 80rem);
+  max-height: 92vh;
+  padding: 0;
+  overflow: visible;
+  background-color: transparent;
+  border: 0;
+}
+.lightbox::backdrop { background-color: var(--velo); }
+.lightbox-imagen {
+  width: 100%;
+  max-height: 86vh;
+  object-fit: contain;              /* la imagen se ve entera, sin deformarse */
+  background-color: var(--superficie);
+  border-radius: var(--radio-l);
+  box-shadow: var(--sombra-m);
+}
+.lightbox-cerrar {
+  position: absolute;
+  top: var(--espacio-m);
+  right: var(--espacio-m);
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  color: var(--color-marfil);
+  background-color: var(--primario);
+  border: 1px solid var(--linea-oscura);
+  border-radius: 50%;
+}
+
+
+/* ==========================================================================
+   9. BOTONES
+   ========================================================================== */
+
+.boton-principal,
+.boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem 2.4rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--radio-s);
+  transition: transform var(--transicion), box-shadow var(--transicion),
+              background-color var(--transicion), color var(--transicion);
+}
+
+/* Botón principal: fondo teal con texto carbón (contraste 5.93:1) */
+.boton-principal {
+  color: var(--boton-texto);
+  background-color: var(--boton-fondo);
+  border-color: var(--boton-fondo);
+}
+.boton-principal:hover {
+  transform: translateY(-0.2rem);
+  box-shadow: var(--sombra-m);
+}
+
+/* Botón secundario: solo borde */
+.boton-secundario {
+  color: var(--titulo);
+  background-color: transparent;
+  border-color: var(--titulo);
+}
+.boton-secundario:hover {
+  color: var(--fondo);
+  background-color: var(--titulo);
+}
+
+/* El secundario sobre fondos petróleo va en marfil */
+.hero .boton-secundario,
+.cta-final .boton-secundario {
+  color: var(--color-marfil);
+  border-color: var(--color-marfil);
+}
+.hero .boton-secundario:hover,
+.cta-final .boton-secundario:hover {
+  color: var(--primario);
+  background-color: var(--color-marfil);
+}
+
+
+/* ==========================================================================
+   10. FORMULARIO
+   ========================================================================== */
+
+.contacto-cuadricula { display: grid; }
+.seccion .contacto-cuadricula { gap: var(--espacio-xl); }   /* más aire entre formulario y canales */
+.contacto-formulario,
+.contacto-canales {
+  display: grid;
+  gap: var(--espacio-l);
+  align-content: start;
+}
+.contacto-cuadricula .seccion-titulo { text-align: left; }
+.contacto-cuadricula .seccion-titulo::after { margin-left: 0; }
+
+.formulario {
+  display: grid;
+  gap: var(--espacio-l);
+  padding: var(--espacio-l);
+  background-color: var(--superficie);
+  border: var(--borde-fino);
+  border-radius: var(--radio-l);
+  box-shadow: var(--sombra-s);
+}
+.formulario .boton-principal { justify-self: start; }
+
+.campo {
+  display: grid;
+  gap: var(--espacio-xs);
+}
+.campo label {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--titulo);
+}
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 1.2rem 1.6rem;
+  color: var(--texto);
+  background-color: var(--superficie);
+  border: 1px solid var(--texto-suave);
+  border-radius: var(--radio-s);
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+.campo textarea {
+  min-height: 14rem;
+  resize: vertical;                 /* solo se puede estirar hacia abajo */
+}
+.campo input::placeholder,
+.campo textarea::placeholder { color: var(--texto-suave); }
+.campo input:focus-visible,
+.campo select:focus-visible,
+.campo textarea:focus-visible { border-color: var(--acento); }
+
+/* Estados de validación (los marca js/formulario.js) */
+.campo input[aria-invalid="true"],
+.campo textarea[aria-invalid="true"] { border-color: var(--error); }
+.campo-valido input,
+.campo-valido textarea { border-color: var(--color-verde); }
+
+.mensaje-error {
+  font-size: var(--texto-small);
+  font-weight: 500;
+  color: var(--error);
+}
+.mensaje-error:empty { display: none; }
+.contador-mensaje {
+  justify-self: end;
+  font-size: var(--texto-small-movil);
+  color: var(--texto-suave);
+}
+
+/* Casilla de consentimiento: cuadro a la izquierda, texto a la derecha */
+.campo-consentimiento {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  column-gap: var(--espacio-s);
+}
+.campo-consentimiento input {
+  width: 2rem;
+  height: 2rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  accent-color: var(--enlace);
+}
+.campo-consentimiento label {
+  font-size: var(--texto-small);
+  font-weight: 400;
+  color: var(--texto);
+}
+.campo-consentimiento .mensaje-error { grid-column: 1 / -1; }
+
+/* Zona donde el JS agrega el mensaje general (.error o .correcto, sección 11) */
+.formulario-estado:empty { display: none; }   /* sin mensaje no ocupa espacio ni deja hueco */
+
+/* Otros canales */
+.tarjeta-canal .boton-principal { align-self: flex-start; }
+.enlace-texto { font-weight: 600; }
+
+
+/* ==========================================================================
+   11. MENSAJES .error Y .correcto (los crea js/formulario.js)
+   ========================================================================== */
+
+.error,
+.correcto {
+  padding: var(--espacio-m);
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-blanco);
+  border-radius: var(--radio-m);
+}
+.error { background-color: var(--color-error); }
+.correcto { background-color: var(--color-verde-texto); }
+
+
+/* ==========================================================================
+   12. FOOTER Y BOTONES FLOTANTES
+   ========================================================================== */
+
+.pie-pagina {
+  padding: var(--espacio-xl) 0 var(--espacio-l);
+  color: var(--color-marfil);
+  background-color: var(--primario);
+}
+.pie-contenido {
+  display: grid;
+  gap: var(--espacio-l);
+}
+.pie-marca {
+  display: grid;
+  gap: var(--espacio-s);
+  justify-items: start;
+  align-content: start;
+}
+.pie-logo { width: auto; height: 4.4rem; }
+.pie-descriptor {
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+}
+.pie-eslogan { color: var(--marfil-suave); }
+.pie-titulo {
+  margin-bottom: var(--espacio-s);
+  font-size: 1.6rem;
+  color: var(--color-marfil);
+}
+.pie-lista {
+  display: grid;
+  gap: var(--espacio-s);
+}
+.pie-lista a {
+  color: var(--color-teal);
+  text-decoration: none;
+}
+.pie-lista a:hover { text-decoration: underline; }
+.pie-aviso,
+.pie-copyright {
+  padding-right: 8rem;                /* deja libre el lado derecho: los botones flotantes no tapan el texto al llegar al final */
+  font-size: var(--texto-small-movil);
+  color: var(--marfil-suave);
+}
+.pie-aviso {
+  padding-top: var(--espacio-l);
+  border-top: 1px solid var(--linea-oscura);
+}
+
+/* Botón flotante de WhatsApp */
+.boton-whatsapp {
+  position: fixed;
+  right: var(--espacio-m);
+  bottom: var(--espacio-m);
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 5.6rem;
+  height: 5.6rem;
+  color: var(--color-blanco);
+  background-color: var(--color-verde-texto);
+  border-radius: 50%;
+  box-shadow: var(--sombra-m);
+  transition: transform var(--transicion);
+}
+.boton-whatsapp:hover { transform: scale(1.1); }
+.boton-whatsapp svg { width: 2.8rem; height: 2.8rem; }
+
+/* Botón volver arriba: oculto hasta que JS agrega boton-subir-visible */
+.boton-subir {
+  position: fixed;
+  right: 2.2rem;
+  bottom: 8.4rem;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  color: var(--color-marfil);
+  background-color: var(--primario);
+  border: 1px solid var(--linea-oscura);
+  border-radius: 50%;
+  box-shadow: var(--sombra-m);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity var(--transicion), transform var(--transicion), visibility var(--transicion);
+}
+.boton-subir-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+.boton-subir svg { width: 2.4rem; height: 2.4rem; }
+
+
+/* ==========================================================================
+   13. ANIMACIONES
+   ========================================================================== */
+
+/* aparecer-arriba: el elemento sube 2.4rem mientras se hace visible */
+@keyframes aparecer-arriba {
+  from { opacity: 0; transform: translateY(2.4rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* flotar: sube y baja suavemente (imagen del hero) */
+@keyframes flotar {
+  from { transform: translateY(-0.8rem); }
+  to { transform: translateY(0.8rem); }
+}
+/* pulso: un aro verde que se agranda y se desvanece (botón de WhatsApp) */
+@keyframes pulso {
+  from { box-shadow: var(--sombra-m), 0 0 0 0 var(--color-verde-texto); }
+  to { box-shadow: var(--sombra-m), 0 0 0 1.8rem transparent; }
+}
+
+.hero-texto { animation: aparecer-arriba var(--transicion-lenta) both; }
+.hero-imagen { animation: flotar 5s ease-in-out infinite alternate; }   /* infinite: no termina; alternate: va y vuelve */
+.boton-whatsapp { animation: pulso 2.6s ease-out infinite; }
+
+/* Aparición al hacer scroll: js/animaciones.js agrega revelar y luego revelar-visible */
+.revelar {
+  opacity: 0;
+  transform: translateY(2.4rem);
+  transition: opacity var(--transicion-lenta), transform var(--transicion-lenta), box-shadow var(--transicion);
+}
+.revelar-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Quien prefiere menos movimiento no ve animaciones */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-texto,
+  .hero-imagen,
+  .boton-whatsapp { animation: none; }
+  .revelar { opacity: 1; transform: none; }
+}
+
+
+/* ==========================================================================
+   14. TEMA OSCURO (los colores ya cambian solos con las variables de la sección 1)
+   ========================================================================== */
+
+[data-tema="oscuro"] .logo-claro { display: none; }
+[data-tema="oscuro"] .logo-oscuro { display: block; }
+[data-tema="oscuro"] .icono-luna { display: none; }
+[data-tema="oscuro"] .icono-sol { display: block; }
+[data-tema="oscuro"] .diapositiva-imagen,
+[data-tema="oscuro"] .pieza-imagen { filter: brightness(0.92); }   /* baja un poco el brillo de las imágenes */
+
+
+/* ==========================================================================
+   15. MEDIA QUERIES (mobile first: lo de arriba es móvil)
+   ========================================================================== */
+
+/* ---------- Tablet: desde 768px ---------- */
+@media (min-width: 768px) {
+  h1 { font-size: var(--texto-h1); }
+  h2 { font-size: var(--texto-h2); }
+  h3 { font-size: var(--texto-h3); }
+  .firma-rosa { font-size: var(--texto-firma); }
+  .nota-precios,
+  .pie-aviso,
+  .pie-copyright,
+  .contador-mensaje { font-size: var(--texto-small); }
+
+  .contenedor { padding: 0 var(--espacio-l); }
+  .seccion,
+  .hero,
+  .cta-final,
+  .cabecera-pagina { padding: 6rem 0; }
+  .cta-final-contenido { width: calc(100% - 2 * var(--espacio-l)); }
+
+  /* Cuadrículas a 2 columnas; si queda una tarjeta sola, ocupa todo el ancho */
+  .cuadricula-dos,
+  .cuadricula-tres,
+  .cuadricula-cuatro,
+  .cuadricula-cinco,
+  .cuadricula-servicios,
+  .cuadricula-piezas,
+  .pasos-lista { grid-template-columns: repeat(2, 1fr); }
+  .cuadricula-tres > :last-child,
+  .cuadricula-cinco > :last-child { grid-column: 1 / -1; }
+
+  .tarjeta-rosa {
+    grid-template-columns: 26rem 1fr;
+    gap: var(--espacio-xl);
+    padding: var(--espacio-xl);
+  }
+  .tarjeta-simulador,
+  .formulario,
+  .diapositiva-texto { padding: var(--espacio-xl); }
+  .acordeon-boton { font-size: 1.8rem; }
+
+  .pie-contenido { grid-template-columns: repeat(2, 1fr); }
+  .pie-aviso,
+  .pie-copyright { grid-column: 1 / -1; }
+
+  .boton-whatsapp {
+    right: var(--espacio-l);
+    bottom: var(--espacio-l);
+  }
+  .boton-subir {
+    right: 3rem;
+    bottom: 9.6rem;
+  }
+}
+
+/* ---------- Escritorio: desde 1024px ---------- */
+@media (min-width: 1024px) {
+  .seccion,
+  .hero,
+  .cta-final,
+  .cabecera-pagina { padding: var(--espacio-xxl) 0; }
+
+  /* Menú horizontal: desaparece la hamburguesa */
+  .boton-menu { display: none; }
+  .menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-xl);
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    background-color: transparent;
+    border-bottom: 0;
+    box-shadow: none;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .menu-lista {
+    flex-direction: row;
+    gap: var(--espacio-l);
+  }
+  .menu-enlace { font-size: 1.6rem; }
+  .menu-acciones { margin-top: 0; }
+  .menu-acciones .boton-principal { flex: none; }
+
+  .hero-contenido { grid-template-columns: 1.1fr 0.9fr; }
+  .hero-imagen { max-width: 52rem; }
+
+  .cuadricula-tres,
+  .cuadricula-servicios,
+  .cuadricula-piezas { grid-template-columns: repeat(3, 1fr); }
+  .cuadricula-tres > :last-child { grid-column: auto; }
+  .cuadricula-cuatro,
+  .pasos-lista { grid-template-columns: repeat(4, 1fr); }
+
+  /* Valores: 3 tarjetas arriba y 2 más anchas abajo, sin huecos */
+  .cuadricula-cinco { grid-template-columns: repeat(6, 1fr); }
+  .cuadricula-cinco > * { grid-column: span 2; }
+  .cuadricula-cinco > :nth-child(n+4) { grid-column: span 3; }
+
+  .contacto-cuadricula {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: start;
+  }
+
+  .pie-contenido { grid-template-columns: 2fr 1fr 1fr; }
+}
